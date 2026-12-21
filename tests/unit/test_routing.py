@@ -9,12 +9,18 @@ from orchestrator.routing import RoutingError, route_task
 
 def test_routes_each_specialist() -> None:
     registry = AgentRegistry.with_defaults()
-    for agent_name in ("discovery", "negotiation", "creative", "decision"):
+    skills = {
+        "discovery": "discover_inventory",
+        "negotiation": "negotiate_terms",
+        "creative": "generate_creative",
+        "decision": "decide_allocation",
+    }
+    for agent_name, skill in skills.items():
         task = TaskSpec(
             id=f"task-{agent_name}",
             agent=agent_name,
             protocol=ProtocolName.A2A,
-            skill="noop",
+            skill=skill,
             depends_on=[],
         )
         routed = route_task(task, registry)
