@@ -1,0 +1,9 @@
+{
+  "goal": "Launch a Q1 trail-running shoe campaign with a human checkpoint before allocation",
+  "require_review": true,
+  "budget_cpm": 12.0,
+  "context": {
+    "market": "US",
+    "objective": "brand"
+  }
+}

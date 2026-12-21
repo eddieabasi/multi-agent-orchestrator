@@ -1,0 +1,9 @@
+{
+  "goal": "Negotiate outdoor publisher inventory on a tight CPM budget",
+  "require_review": false,
+  "budget_cpm": 8.0,
+  "context": {
+    "market": "US",
+    "objective": "efficiency"
+  }
+}
