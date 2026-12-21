@@ -1,0 +1,9 @@
+{
+  "goal": "Launch a Q1 trail-running shoe campaign for outdoor publishers",
+  "require_review": false,
+  "budget_cpm": 12.0,
+  "context": {
+    "market": "US",
+    "objective": "reach"
+  }
+}

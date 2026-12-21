@@ -1,0 +1,9 @@
+{
+  "goal": "Buy premium outdoor inventory below every publisher floor",
+  "require_review": false,
+  "budget_cpm": 2.0,
+  "context": {
+    "market": "US",
+    "objective": "efficiency"
+  }
+}

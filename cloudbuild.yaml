@@ -1,0 +1,62 @@
+# Example only. This file does not create resources by itself.
+# Substitute PROJECT_ID, REGION, and an Artifact Registry repository before use.
+# Do not run this build unless you intend to create billable GCP resources.
+
+substitutions:
+  _REGION: us-central1
+  _SERVICE: multi-agent-orchestrator
+  _JOB: multi-agent-orchestrator-job
+  _REPOSITORY: agents
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - Dockerfile.job
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_JOB}:$SHORT_SHA
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_JOB}:$SHORT_SHA
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - --region=${_REGION}
+      - --no-allow-unauthenticated
+      - --set-env-vars=APP_ENV=production,EVENT_BUS=pubsub,STATE_STORE=cloudsql,GEMINI_MODE=vertex,USE_SECRET_MANAGER=true
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - deploy
+      - ${_JOB}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_JOB}:$SHORT_SHA
+      - --region=${_REGION}
+      - --set-env-vars=APP_ENV=production,EVENT_BUS=pubsub,STATE_STORE=cloudsql,GEMINI_MODE=vertex,USE_SECRET_MANAGER=true
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_JOB}:$SHORT_SHA

@@ -1,0 +1,28 @@
+{
+  "discovery": {
+    "publishers": [
+      {"id": "trail-weekly", "name": "Trail Weekly", "floor_cpm": 9.5, "fit": 0.91},
+      {"id": "ridge-review", "name": "Ridge Review", "floor_cpm": 11.0, "fit": 0.84},
+      {"id": "city-sports", "name": "City Sports", "floor_cpm": 14.0, "fit": 0.62}
+    ]
+  },
+  "negotiation_success": {
+    "status": "agreed",
+    "deals": [
+      {"publisher_id": "trail-weekly", "cpm": 9.5},
+      {"publisher_id": "ridge-review", "cpm": 11.0}
+    ]
+  },
+  "creative": {
+    "variants": [
+      {"id": "v1", "headline": "Grip the ridge. Keep the pace."},
+      {"id": "v2", "headline": "Trail shoes built for the long climb."}
+    ]
+  },
+  "decision": {
+    "allocation": [
+      {"publisher_id": "trail-weekly", "share": 0.58, "variant_id": "v1"},
+      {"publisher_id": "ridge-review", "share": 0.42, "variant_id": "v2"}
+    ]
+  }
+}
